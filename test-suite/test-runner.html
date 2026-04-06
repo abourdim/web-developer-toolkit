@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workshop-DIY Test Runner</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:system-ui,sans-serif;background:#0a0a0a;color:#e0e0e0;padding:1.5rem;max-width:900px;margin:0 auto}
+h1{font-size:1.3rem;margin-bottom:.3rem;color:#d4a03c}
+.subtitle{font-size:.8rem;color:#888;margin-bottom:1.5rem}
+.section{margin:1rem 0}
+.section h2{font-size:.9rem;color:#38bdf8;margin-bottom:.5rem;border-bottom:1px solid #222;padding-bottom:.3rem}
+.test{padding:3px 0;font-size:.8rem;display:flex;gap:.5rem;align-items:flex-start}
+.test.pass{color:#4ade80}
+.test.fail{color:#ef4444}
+.test.warn{color:#fbbf24}
+.test .icon{flex-shrink:0}
+.test .detail{color:#888;font-size:.7rem}
+.summary{margin-top:1.5rem;padding:1rem;border:1px solid #333;border-radius:8px;display:flex;gap:2rem;font-size:.9rem}
+.summary .num{font-size:1.5rem;font-weight:700}
+.summary .pass-count{color:#4ade80}
+.summary .fail-count{color:#ef4444}
+.summary .warn-count{color:#fbbf24}
+button{padding:.5rem 1rem;background:#d4a03c;color:#0a0a0a;border:none;border-radius:6px;cursor:pointer;font-weight:600;margin:.5rem .3rem}
+button:hover{filter:brightness(1.1)}
+#progress{height:4px;background:#222;border-radius:2px;margin:.5rem 0}
+#progressBar{height:100%;background:#d4a03c;border-radius:2px;width:0;transition:width .1s}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<h1>🧪 Workshop-DIY Test Runner</h1>
+<div class="subtitle">No npm needed — runs entirely in the browser</div>
+
+<div>
+<button onclick="runAll()">▶ Run All Tests</button>
+<button onclick="location.reload()">🔄 Reset</button>
+</div>
+
+<div id="progress"><div id="progressBar"></div></div>
+<div id="output"></div>
+<div id="summaryBox" class="summary hidden"></div>
+
+<script>
+let passed=0, failed=0, warnings=0, total=0, results=[];
+
+function addResult(section, name, status, detail='') {
+  total++;
+  if(status==='pass') passed++;
+  else if(status==='fail') failed++;
+  else warnings++;
+  results.push({section,name,status,detail});
+}
+
+function render() {
+  const out = document.getElementById('output');
+  const sections = {};
+  for(const r of results) {
+    if(!sections[r.section]) sections[r.section]=[];
+    sections[r.section].push(r);
+  }
+  let html='';
+  for(const[sec,tests] of Object.entries(sections)) {
+    html+=`<div class="section"><h2>${sec}</h2>`;
+    for(const t of tests) {
+      const icon = t.status==='pass'?'✅':t.status==='fail'?'❌':'⚠️';
+      html+=`<div class="test ${t.status}"><span class="icon">${icon}</span><span>${t.name}</span>${t.detail?`<span class="detail">(${t.detail})</span>`:''}</div>`;
+    }
+    html+=`</div>`;
+  }
+  out.innerHTML=html;
+
+  const sum=document.getElementById('summaryBox');
+  sum.classList.remove('hidden');
+  sum.innerHTML=`<div><span class="num pass-count">${passed}</span> passed</div><div><span class="num fail-count">${failed}</span> failed</div><div><span class="num warn-count">${warnings}</span> warnings</div><div><span class="num">${total}</span> total</div>`;
+}
+
+function progress(pct) {
+  document.getElementById('progressBar').style.width=pct+'%';
+}
+
+// ═══════ TEST FUNCTIONS ═══════
+
+async function loadFile(path) {
+  try { const r=await fetch(path); if(!r.ok) throw new Error(r.status); return await r.text(); }
+  catch(e) { return null; }
+}
+
+async function runAll() {
+  passed=0;failed=0;warnings=0;total=0;results=[];
+  document.getElementById('output').innerHTML='<div style="color:#888;padding:1rem">Running tests...</div>';
+  progress(0);
+
+  const html = await loadFile('index.html');
+  const js = await loadFile('script.js');
+  const css = await loadFile('style.css');
+
+  if(!html) { addResult('Files','index.html exists','fail'); render(); return; }
+  if(!js) { addResult('Files','script.js exists','fail'); render(); return; }
+  if(!css) { addResult('Files','style.css exists','fail'); render(); return; }
+
+  addResult('Files','index.html exists','pass');
+  addResult('Files','script.js exists','pass');
+  addResult('Files','style.css exists','pass');
+  progress(5);
+
+  // ── HTML Tests ──
+  addResult('HTML','Has doctype', /<!doctype html>/i.test(html)?'pass':'fail');
+  addResult('HTML','Has charset utf-8', /charset="utf-8"/i.test(html)?'pass':'fail');
+  addResult('HTML','Has viewport meta', html.includes('width=device-width')?'pass':'fail');
+  addResult('HTML','Has lang attribute', /lang="[a-z]{2}"/.test(html)?'pass':'fail');
+  addResult('HTML','Has title tag', /<title>[^<]+<\/title>/.test(html)?'pass':'fail');
+  addResult('HTML','Links style.css', html.includes('href="style.css"')?'pass':'fail');
+  addResult('HTML','Links script.js', html.includes('src="script.js"')?'pass':'fail');
+  addResult('HTML','Has bismillah', html.includes('بِسْمِ')?'pass':'fail');
+  addResult('HTML','Has splash screen', html.includes('id="splash"')?'pass':'fail');
+  addResult('HTML','Has ARIA roles', /role="dialog"/.test(html)?'pass':'fail');
+  progress(20);
+
+  // Tag balance
+  for(const tag of ['div','details','aside','button','select']) {
+    const o=(html.match(new RegExp(`<${tag}[\\s>]`,'g'))||[]).length;
+    const c=(html.match(new RegExp(`</${tag}>`,'g'))||[]).length;
+    addResult('HTML Balance',`<${tag}> balanced`,o===c?'pass':'fail',`${o} open, ${c} close`);
+  }
+
+  // Unique IDs
+  const ids=[...html.matchAll(/id="([^"]+)"/g)].map(m=>m[1]);
+  const dupes=ids.filter((id,i)=>ids.indexOf(id)!==i);
+  addResult('HTML','All IDs unique',dupes.length===0?'pass':'fail',dupes.join(', '));
+
+  // Required IDs
+  for(const id of ['splash','logoWrap','helpBtn','settingsBtn','logBtn','helpPanel','settingsPanel','logPanel','logContainer','langSelect','themeSelect']) {
+    addResult('HTML IDs',`#${id} exists`,html.includes(`id="${id}"`)?'pass':'fail');
+  }
+  progress(40);
+
+  // ── CSS Tests ──
+  const co=(css.match(/{/g)||[]).length, cc=(css.match(/}/g)||[]).length;
+  addResult('CSS','Braces balanced',co===cc?'pass':'fail',`${co}/{${cc}}`);
+  for(const t of ['mosque-gold','zellige','andalus','riad','medina','space','jungle','robot','retro']) {
+    addResult('CSS Themes',`Theme: ${t}`,css.includes(`data-theme="${t}"`)?'pass':'fail');
+  }
+  addResult('CSS','Has .light-theme',css.includes('.light-theme')?'pass':'fail');
+  addResult('CSS','Has RTL styles',/\[dir=.?rtl/.test(css)?'pass':'fail');
+  addResult('CSS','Has @media queries',/@media/.test(css)?'pass':'fail');
+  addResult('CSS','Has @keyframes',/@keyframes/.test(css)?'pass':'fail');
+  for(const v of ['--bg','--panel','--accent','--text','--border']) {
+    addResult('CSS Variables',`${v} defined`,css.includes(v)?'pass':'fail');
+  }
+  progress(60);
+
+  // ── JS Tests ──
+  try { new Function(js); addResult('JavaScript','No syntax errors','pass'); }
+  catch(e) { addResult('JavaScript','No syntax errors','fail',e.message.slice(0,80)); }
+  addResult('JavaScript','Defines APP_VERSION',/APP_VERSION/.test(js)?'pass':'fail');
+  addResult('JavaScript','Defines LANG',/LANG\s*=\s*\{/.test(js)?'pass':'fail');
+  addResult('JavaScript','Has en/fr/ar',(/\ben\s*:/.test(js)&&/\bfr\s*:/.test(js)&&/\bar\s*:/.test(js))?'pass':'fail');
+  addResult('JavaScript','Defines setLanguage()',/function setLanguage/.test(js)?'pass':'fail');
+  addResult('JavaScript','Defines setTheme()',/function setTheme/.test(js)?'pass':'fail');
+  addResult('JavaScript','Defines init()',/function init\b/.test(js)?'pass':'fail');
+  addResult('JavaScript','Calls init',/DOMContentLoaded.*init|init\(\)/.test(js)?'pass':'fail');
+  addResult('JavaScript','Has escHtml()',/function escHtml/.test(js)?'pass':'fail');
+  addResult('JavaScript','Has Konami code',js.includes('ArrowUp')?'pass':'fail');
+  addResult('JavaScript','Has RTL support',js.includes("'rtl'")?'pass':'fail');
+  addResult('JavaScript','localStorage try/catch',/try\s*\{[^}]*localStorage/.test(js)?'pass':'fail');
+  progress(80);
+
+  // Security
+  const jsClean=js.replace(/\/\/.*/g,'');
+  addResult('Security','No eval()',!jsClean.includes('eval(')?'pass':'fail');
+  addResult('Security','No document.write()',!jsClean.includes('document.write(')?'pass':'fail');
+
+  // Feature detection
+  for(const fn of ['initSplash','initKonami','initHijriDate','initPixelPet','log(','playSound','setLanguage','setTheme','openHelp','closeHelp','openLog','closeLog']) {
+    addResult('Features',`Has ${fn}`,js.includes(fn)?'pass':'fail');
+  }
+  progress(95);
+
+  // ── Cross-reference ──
+  const jsIds=[...js.matchAll(/\$\(['"]([^'"]+)['"]\)/g)].map(m=>m[1]);
+  const htmlIdSet=new Set(ids);
+  const dynamic=new Set(['pixelPet','chatInput','chatSendBtn','builtPromptText','searchResults']);
+  const missing=[...new Set(jsIds)].filter(id=>!htmlIdSet.has(id)&&!dynamic.has(id));
+  addResult('Cross-Reference','JS IDs exist in HTML',missing.length===0?'pass':'fail',missing.join(', '));
+
+  // File sizes
+  addResult('Size',`HTML: ${(html.length/1024).toFixed(1)} KB`,html.length<102400?'pass':'warn');
+  addResult('Size',`JS: ${(js.length/1024).toFixed(1)} KB`,js.length<307200?'pass':'warn');
+  addResult('Size',`CSS: ${(css.length/1024).toFixed(1)} KB`,css.length<153600?'pass':'warn');
+
+  progress(100);
+  render();
+}
+
+// Auto-run on load
+window.addEventListener('load', () => setTimeout(runAll, 500));
+</script>
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="mosque-gold">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Prompt Field Guide — Workshop DIY</title>
+  <meta name="description" content="The definitive prompt collection for web developers — HTML, JS, CSS. Copy-paste ready, with deep explanations." />
+  <meta name="author" content="Workshop-DIY — abourdim" />
+  <meta name="theme-color" content="#08091a" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Righteous&family=Tajawal:wght@400;500;700&family=Bangers&family=Orbitron:wght@500;700&family=Playfair+Display:wght@600;700;900&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ═══════ SPLASH ═══════ -->
+  <div class="splash" id="splash" onclick="dismissSplash()">
+    <div class="splash-inner">
+      <div class="splash-logo" id="splashLogo"></div>
+      <div class="splash-title">The Prompt Field Guide</div>
+      <div class="splash-sub" data-i18n="subtitle">for Web Developers</div>
+      <div class="splash-hint" data-i18n="splashHint">tap to skip</div>
+    </div>
+  </div>
+
+  <div class="app">
+    <div class="deco-band top-band" aria-hidden="true"></div>
+    <div class="rows-container">
+
+      <!-- ═══════ HEADER ═══════ -->
+      <div class="header">
+        <div class="bismillah" aria-hidden="true">
+          <span class="bism-ornament">&#x2726;</span>
+          بِسْمِ ٱللَّٰهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ
+          <span class="bism-ornament">&#x2726;</span>
+        </div>
+        <div class="title-block">
+          <div class="logo-wrap" id="logoWrap"></div>
+          <div>
+            <h1 data-i18n="title" class="guide-title">The Prompt Field Guide</h1>
+            <div class="subtitle" data-i18n="subtitle">24 battle-tested prompts for HTML · JS · CSS developers</div>
+          </div>
+        </div>
+        <div class="header-right">
+          <div class="header-buttons">
+            <button id="helpBtn" class="btn-icon-only" aria-label="Help">❓</button>
+            <button id="settingsBtn" class="btn-icon-only" aria-label="Settings">⚙️</button>
+            <button id="logBtn" class="btn-icon-only" aria-label="Log">📜</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════ HERO ═══════ -->
+      <div class="card hero-card">
+        <div class="hero-inner">
+          <div class="hero-label">Field Guide v1.0</div>
+          <h2 class="hero-title">Stop writing vague prompts.<br>Start engineering precise ones.</h2>
+          <p class="hero-desc">Each prompt is copy-paste ready, rated S/A/B, and explained — so you know <em>why</em> it works, not just <em>that</em> it works.</p>
+          <div class="hero-stats">
+            <div class="hero-stat"><span class="hero-stat-num">24</span><span class="hero-stat-label">Prompts</span></div>
+            <div class="hero-stat"><span class="hero-stat-num">6</span><span class="hero-stat-label">Categories</span></div>
+            <div class="hero-stat"><span class="hero-stat-num">S</span><span class="hero-stat-label">Tier Best</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════ CATEGORY NAV ═══════ -->
+      <div class="cat-nav" id="catNav">
+        <button class="cat-btn active" data-cat="all">All</button>
+        <button class="cat-btn" data-cat="debug">🪲 Debug</button>
+        <button class="cat-btn" data-cat="review">🔍 Review</button>
+        <button class="cat-btn" data-cat="write">✍️ Write</button>
+        <button class="cat-btn" data-cat="refactor">♻️ Refactor</button>
+        <button class="cat-btn" data-cat="arch">🏗️ Architecture</button>
+        <button class="cat-btn" data-cat="devops">⚡ DevOps</button>
+      </div>
+
+      <!-- ═══════ PROMPT SECTIONS ═══════ -->
+      <div id="promptContainer"></div>
+
+      <!-- ═══════ PROMPT BUILDER ═══════ -->
+      <details class="collapsible" id="builderSection" open>
+        <summary><span class="icon">🔨</span> <span data-i18n="builder">Interactive Prompt Builder</span></summary>
+        <div class="card">
+          <div class="builder-inner">
+            <div class="builder-row">
+              <div class="builder-field">
+                <label class="builder-label">Task</label>
+                <select id="builderTask" class="sidebar-select">
+                  <option value="">Select a task...</option>
+                  <option value="debug">Debug a bug</option>
+                  <option value="review">Review code</option>
+                  <option value="write">Write code</option>
+                  <option value="refactor">Refactor code</option>
+                  <option value="architect">Design architecture</option>
+                  <option value="test">Write tests</option>
+                  <option value="explain">Explain code</option>
+                  <option value="convert">Convert between languages</option>
+                </select>
+              </div>
+              <div class="builder-field">
+                <label class="builder-label">Language / Framework</label>
+                <select id="builderLang" class="sidebar-select">
+                  <option value="JavaScript">JavaScript</option>
+                  <option value="TypeScript">TypeScript</option>
+                  <option value="Python">Python</option>
+                  <option value="HTML/CSS">HTML/CSS</option>
+                  <option value="React">React</option>
+                  <option value="Vue">Vue</option>
+                  <option value="Node.js">Node.js</option>
+                  <option value="SQL">SQL</option>
+                </select>
+              </div>
+            </div>
+            <div class="builder-row">
+              <div class="builder-field" style="flex:1">
+                <label class="builder-label">Context (describe your situation)</label>
+                <textarea id="builderContext" class="builder-textarea" rows="3" placeholder="e.g., I have a React component that re-renders too often..."></textarea>
+              </div>
+            </div>
+            <div class="builder-row">
+              <div class="builder-field">
+                <label class="builder-label">Detail Level</label>
+                <select id="builderDetail" class="sidebar-select">
+                  <option value="concise">Concise (quick answer)</option>
+                  <option value="detailed" selected>Detailed (step-by-step)</option>
+                  <option value="expert">Expert (deep dive)</option>
+                </select>
+              </div>
+              <div class="builder-field">
+                <label class="builder-label">Output Format</label>
+                <select id="builderFormat" class="sidebar-select">
+                  <option value="code">Code only</option>
+                  <option value="explained" selected>Code + explanation</option>
+                  <option value="diff">Show as diff</option>
+                  <option value="checklist">Checklist</option>
+                </select>
+              </div>
+            </div>
+            <button class="btn-action" id="buildPromptBtn" style="margin-top:1rem">🔨 Build Prompt</button>
+            <div id="builtPrompt" style="display:none;margin-top:1rem">
+              <div class="code-block">
+                <span class="cb-lang">prompt</span>
+                <button class="cb-copy" onclick="copyCode(this)">Copy</button>
+                <pre id="builtPromptText"></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
+
+    </div>
+
+    <!-- ═══════ FOOTER ═══════ -->
+    <footer class="app-footer">
+      <span class="footer-text">powered by <a href="https://workshop-diy.org" target="_blank" rel="noopener">workshop-diy.org</a></span>
+      <span class="hijri-date" id="hijriDate"></span>
+    </footer>
+    <div class="deco-band bottom-band" aria-hidden="true"></div>
+  </div>
+
+  <canvas id="matrixCanvas" class="matrix-canvas"></canvas>
+  <div id="debugPanel" class="debug-panel"><span id="debugFps">0 FPS</span><span id="debugMem">0 MB</span></div>
+
+  <!-- ═══════ HELP PANEL ═══════ -->
+  <div class="sidebar-overlay" id="helpOverlay"></div>
+  <aside class="sidebar sidebar-left" id="helpPanel" aria-label="Help" role="dialog" aria-modal="true">
+    <div class="sidebar-header"><span class="sidebar-title">❓ Help</span><button id="helpCloseBtn" class="btn-icon-only" aria-label="Close">✕</button></div>
+    <div class="help-tabs">
+      <button class="help-tab active" data-tab="faq">FAQ</button>
+      <button class="help-tab" data-tab="howto">How-To</button>
+      <button class="help-tab" data-tab="wiki">Wiki</button>
+    </div>
+    <div class="sidebar-body">
+      <div class="help-content active" id="helpFaq">
+        <details class="help-item"><summary>What is this?</summary><p>A curated collection of the best AI prompts for web developers, with explanations of why each one works.</p></details>
+        <details class="help-item"><summary>How do I use a prompt?</summary><p>Click the Copy button on any prompt card, paste it into your AI tool, and replace the [bracketed] placeholders with your own details.</p></details>
+        <details class="help-item"><summary>What do the tiers mean?</summary><p>S = exceptional, use these first. A = very good, reliable results. B = solid, good for specific situations.</p></details>
+        <details class="help-item"><summary>What's the Prompt Builder?</summary><p>An interactive tool at the bottom — pick your task, language, and context, and it generates a tailored prompt for you.</p></details>
+      </div>
+      <div class="help-content" id="helpHowto">
+        <div class="help-step"><span class="help-step-num">1</span><p>Browse categories using the filter tabs.</p></div>
+        <div class="help-step"><span class="help-step-num">2</span><p>Read the "Why This Works" section to understand the principle.</p></div>
+        <div class="help-step"><span class="help-step-num">3</span><p>Compare the Before/After to see the difference specificity makes.</p></div>
+        <div class="help-step"><span class="help-step-num">4</span><p>Copy the prompt and replace [placeholders] with your details.</p></div>
+      </div>
+      <div class="help-content" id="helpWiki">
+        <div class="wiki-entry"><h3>🪲 Debugging</h3><p>Prompts for bug hunting, stack trace interpretation, and error diagnosis.</p></div>
+        <div class="wiki-entry"><h3>🔍 Code Review</h3><p>Security audits, performance checks, and best-practice enforcement.</p></div>
+        <div class="wiki-entry"><h3>✍️ Writing Code</h3><p>Generation, completion, and language translation prompts.</p></div>
+        <div class="wiki-entry"><h3>♻️ Refactoring</h3><p>Cleanup, optimization, and modernization patterns.</p></div>
+        <div class="wiki-entry"><h3>🏗️ Architecture</h3><p>System design, schemas, and API design prompts.</p></div>
+        <div class="wiki-entry"><h3>⚡ DevOps & Testing</h3><p>CI/CD, test generation, and infrastructure prompts.</p></div>
+      </div>
+    </div>
+    <div class="sidebar-footer"><span>Workshop DIY</span><span class="badge"><strong>v1.0</strong></span></div>
+  </aside>
+
+  <!-- ═══════ SETTINGS PANEL ═══════ -->
+  <div class="sidebar-overlay" id="settingsOverlay"></div>
+  <aside class="sidebar" id="settingsPanel" aria-label="Settings" role="dialog" aria-modal="true">
+    <div class="sidebar-header"><span class="sidebar-title">⚙️ Settings</span><button id="settingsCloseBtn" class="btn-icon-only" aria-label="Close">✕</button></div>
+    <div class="sidebar-body">
+      <div class="sidebar-group"><label class="sidebar-label">Language</label><select id="langSelect" class="sidebar-select"><option value="en" selected>🇬🇧 EN</option><option value="fr">🇫🇷 FR</option><option value="ar">🇩🇿 عربي</option></select></div>
+      <div class="sidebar-group"><label class="sidebar-label">Theme</label><select id="themeSelect" class="sidebar-select"><option value="mosque-gold">Mosque</option><option value="zellige">Zellige</option><option value="andalus">Andalus</option><option value="riad">Riad</option><option value="medina">Medina</option><option value="space">Space</option><option value="jungle">Jungle</option><option value="robot">Robot</option></select></div>
+      <div class="sidebar-group"><label class="toggle-ctrl"><input type="checkbox" id="soundToggle" class="checkbox-ctrl" /><span>🔊 Sound effects</span></label></div>
+      <div class="sidebar-group"><button id="whisperBtn" class="btn-sm" style="width:100%">🎤 Whisper mode</button></div>
+      <div class="sidebar-group"><button id="breathingBtn" class="btn-sm" style="width:100%">🫁 Breathing guide</button><div class="dhikr-display" id="dhikrDisplay" style="display:none"><span class="dhikr-label">سبحان الله</span><span class="dhikr-count" id="dhikrCounter">0</span><button id="dhikrBtn" class="btn-sm primary">Tap</button></div></div>
+    </div>
+    <div class="sidebar-footer"><span>Workshop DIY</span><span class="badge"><strong>v1.0</strong></span></div>
+  </aside>
+
+  <!-- ═══════ LOG PANEL ═══════ -->
+  <aside class="sidebar" id="logPanel" aria-label="Log">
+    <div class="resize-handle" id="logResizeHandle"></div>
+    <div class="sidebar-header"><span class="sidebar-title">📜 Activity Log</span><div class="log-controls"><button id="clearLogBtn" class="btn-sm">🧹 Clear</button><button id="copyLogBtn" class="btn-sm">📋 Copy</button><button id="exportLogBtn" class="btn-sm">💾 Export</button><button id="logCloseBtn" class="btn-icon-only" aria-label="Close">✕</button></div></div>
+    <div class="log-filters"><button class="log-filter active" data-filter="all">All</button><button class="log-filter" data-filter="info">Info</button><button class="log-filter" data-filter="success">✓</button><button class="log-filter" data-filter="error">✗</button></div>
+    <div class="sidebar-body log-body"><div class="log" id="logContainer" aria-live="polite"></div></div>
+    <div class="sidebar-footer"><span>Events &amp; messages</span><span class="badge"><strong>v1.0</strong></span></div>
+  </aside>
+
+  <div id="toastIndicator" class="toast-indicator"><div class="toast-inner"><div class="spinner"></div><div id="toastMessage" class="toast-text">Working…</div></div></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

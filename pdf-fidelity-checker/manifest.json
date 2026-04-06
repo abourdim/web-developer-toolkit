@@ -1,0 +1,12 @@
+{
+  "name": "PDF Fidelity Checker — Workshop DIY",
+  "short_name": "PDF Fidelity",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#08091a",
+  "theme_color": "#d4a03c",
+  "description": "Verify your web app is faithful to the original PDF",
+  "icons": [
+    { "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'><rect x='4' y='4' width='52' height='52' rx='12' stroke='%23d4a03c' stroke-width='2.5' fill='%2308091a'/><path d='M16 18h28M16 28h20M16 38h24' stroke='%23d4a03c' stroke-width='2' stroke-linecap='round'/><circle cx='44' cy='42' r='8' stroke='%23d4a03c' stroke-width='2' fill='none'/><path d='M42 42l2 2 4-4' stroke='%23d4a03c' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

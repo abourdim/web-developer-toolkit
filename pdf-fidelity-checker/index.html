@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="mosque-gold">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PDF Fidelity Checker — Workshop DIY</title>
+  <meta name="description" content="Verify your web app is faithful to the original PDF — content, layout, images, structure." />
+  <meta name="author" content="Workshop-DIY — abourdim" />
+  <meta property="og:title" content="PDF Fidelity Checker — Workshop DIY" />
+  <meta property="og:description" content="Verify your web app is faithful to the original PDF." />
+  <meta property="og:type" content="website" />
+  <!-- PWA manifest loaded via JS only when served over http/https -->
+  <meta name="theme-color" content="#08091a" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Righteous&family=Tajawal:wght@400;500;700&family=Bangers&family=Orbitron:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- ═══════════════════ SPLASH SCREEN ═══════════════════ -->
+  <div class="splash" id="splash" onclick="dismissSplash()">
+    <div class="splash-inner">
+      <div class="splash-logo" id="splashLogo"></div>
+      <div class="splash-title">PDF Fidelity Checker</div>
+      <div class="splash-sub" data-i18n="subtitle">📄 extract · 🔍 compare · ✅ verify</div>
+      <div class="splash-hint" data-i18n="splashHint">tap to skip</div>
+    </div>
+  </div>
+
+  <div class="app">
+    <div class="deco-band top-band" aria-hidden="true"></div>
+
+    <div class="rows-container">
+
+      <!-- ═══════════════════ HEADER ═══════════════════ -->
+      <div class="header">
+        <div class="bismillah" aria-hidden="true">
+          <span class="bism-ornament">&#x2726;</span>
+          بِسْمِ ٱللَّٰهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ
+          <span class="bism-ornament">&#x2726;</span>
+        </div>
+
+        <div class="title-block">
+          <div class="logo-wrap" id="logoWrap"></div>
+          <div>
+            <h1 data-i18n="title">PDF Fidelity Checker</h1>
+            <div class="subtitle" data-i18n="subtitle">📄 extract · 🔍 compare · ✅ verify</div>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <div class="header-buttons">
+            <button id="helpBtn" class="btn-icon-only" aria-label="Help">❓</button>
+            <button id="settingsBtn" class="btn-icon-only" aria-label="Settings">⚙️</button>
+            <button id="logBtn" class="btn-icon-only" aria-label="Activity Log">📜</button>
+          </div>
+          <div class="status-pill" id="statusPill">
+            <span class="status-dot" id="statusDot"></span>
+            <span id="statusText" data-i18n="disconnected">No PDF loaded</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════ MAIN CARD — Upload ═══════════════════ -->
+      <div class="card" id="mainCard">
+        <div class="card-header">
+          <div>
+            <div class="card-title"><span class="icon">📄</span> <span data-i18n="mainSection">Source Files</span></div>
+            <div class="card-subtitle"><span data-i18n="mainDesc">Upload your PDF and provide the web app to compare</span> <span class="version-tag">v1.0</span></div>
+          </div>
+        </div>
+
+        <!-- Progress Steps -->
+        <div class="progress-steps" id="progressSteps">
+          <div class="progress-step active" id="step1"><div class="ps-label">Upload PDF</div></div>
+          <div class="progress-step" id="step2"><div class="ps-label">Provide Web</div></div>
+          <div class="progress-step" id="step3"><div class="ps-label">Analyze</div></div>
+          <div class="progress-step" id="step4"><div class="ps-label">Report</div></div>
+        </div>
+
+        <!-- PDF Upload -->
+        <div class="upload-zone" id="pdfUploadZone">
+          <div class="uz-icon">📄</div>
+          <div class="uz-title" data-i18n="uploadPdf">Drop your PDF here or click to browse</div>
+          <div class="uz-hint">Supports any PDF — text, scanned, or mixed</div>
+          <input type="file" id="pdfFileInput" accept=".pdf" />
+        </div>
+        <div id="pdfFileInfo" style="display:none"></div>
+
+        <!-- Web App Input -->
+        <div id="webInputSection" style="display:none; margin-top:1.2rem;">
+          <div class="section-header">
+            <h3>🌐 Web App Content</h3>
+          </div>
+
+          <div class="tab-bar" id="webInputTabs">
+            <button class="tab-btn active" data-tab="html-paste">Paste HTML</button>
+            <button class="tab-btn" data-tab="html-url">Fetch URL</button>
+            <button class="tab-btn" data-tab="html-upload">Upload HTML</button>
+          </div>
+
+          <div class="tab-content active" id="tab-html-paste">
+            <textarea class="html-textarea" id="htmlPasteArea" placeholder="Paste your web app's HTML source here..."></textarea>
+          </div>
+
+          <div class="tab-content" id="tab-html-url">
+            <div class="url-input-row">
+              <input type="text" class="url-input" id="urlInput" placeholder="https://your-web-app.com" />
+              <button class="btn-action" id="fetchUrlBtn">Fetch</button>
+            </div>
+            <div class="uz-hint" style="margin-top:.4rem">We'll extract the text content from the page</div>
+          </div>
+
+          <div class="tab-content" id="tab-html-upload">
+            <div class="upload-zone" id="htmlUploadZone" style="padding:1.5rem">
+              <div class="uz-icon">🌐</div>
+              <div class="uz-title">Drop HTML file here</div>
+              <input type="file" id="htmlFileInput" accept=".html,.htm" />
+            </div>
+          </div>
+          <div id="htmlFileInfo" style="display:none"></div>
+
+          <div class="btn-row" style="margin-top:1rem">
+            <button class="btn-action" id="runAnalysisBtn" disabled>🔍 Run Fidelity Check</button>
+            <button class="btn-action secondary" id="runDeepBtn" disabled>🧠 Deep Analysis (AI)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════ SECTION: DASHBOARD ═══════════════════ -->
+      <details class="collapsible" id="dashSection" style="display:none">
+        <summary><span class="icon">📊</span> <span data-i18n="sectionDash">Fidelity Dashboard</span></summary>
+        <div class="card">
+          <div class="dash-grid" id="dashGrid"></div>
+
+          <div class="cov-bar-wrap" id="textCovWrap">
+            <div class="cov-bar-label"><span>Text Coverage</span><span id="textCovPct">—</span></div>
+            <div class="cov-bar"><div class="cov-bar-fill" id="textCovFill" style="width:0%"></div></div>
+          </div>
+          <div class="cov-bar-wrap" id="headingCovWrap">
+            <div class="cov-bar-label"><span>Heading Match</span><span id="headingCovPct">—</span></div>
+            <div class="cov-bar"><div class="cov-bar-fill" id="headingCovFill" style="width:0%"></div></div>
+          </div>
+          <div class="cov-bar-wrap" id="imgCovWrap">
+            <div class="cov-bar-label"><span>Image Coverage</span><span id="imgCovPct">—</span></div>
+            <div class="cov-bar"><div class="cov-bar-fill" id="imgCovFill" style="width:0%"></div></div>
+          </div>
+        </div>
+      </details>
+
+      <!-- ═══════════════════ SECTION: CONTENT DIFF ═══════════════════ -->
+      <details class="collapsible" id="diffSection" style="display:none">
+        <summary><span class="icon">📝</span> <span>Content Diff</span></summary>
+        <div class="card">
+          <div class="section-header">
+            <h3>Text Comparison</h3>
+            <div class="badge-row">
+              <span class="badge-sm" id="diffAdded">+0 added</span>
+              <span class="badge-sm" id="diffRemoved">-0 removed</span>
+              <span class="badge-sm" id="diffSame">0 same</span>
+            </div>
+          </div>
+          <div class="diff-container" id="diffContainer">
+            <div class="empty-state"><div class="es-icon">📝</div><div class="es-text">Run analysis to see content diff</div></div>
+          </div>
+        </div>
+      </details>
+
+      <!-- ═══════════════════ SECTION: STRUCTURE REPORT ═══════════════════ -->
+      <details class="collapsible" id="structSection" style="display:none">
+        <summary><span class="icon">🏗️</span> <span>Structure Report</span></summary>
+        <div class="card">
+          <table class="report-table" id="structTable">
+            <thead><tr><th>Element</th><th>PDF</th><th>Web</th><th>Status</th></tr></thead>
+            <tbody id="structBody"></tbody>
+          </table>
+        </div>
+      </details>
+
+      <!-- ═══════════════════ SECTION: AI DEEP ANALYSIS ═══════════════════ -->
+      <details class="collapsible" id="aiSection" style="display:none">
+        <summary><span class="icon">🧠</span> <span>AI Deep Analysis</span></summary>
+        <div class="card" style="position:relative">
+          <div id="aiOverlay" class="analysis-overlay" style="display:none">
+            <div class="ao-spinner"></div>
+            <div class="ao-text">Claude is analyzing...</div>
+          </div>
+          <div id="aiResults">
+            <div class="empty-state"><div class="es-icon">🧠</div><div class="es-text">Click "Deep Analysis (AI)" to get semantic comparison</div></div>
+          </div>
+        </div>
+      </details>
+
+      <!-- ═══════════════════ SECTION: GENERATED SCRIPTS ═══════════════════ -->
+      <details class="collapsible" id="scriptsSection" style="display:none">
+        <summary><span class="icon">⚡</span> <span>Generated Test Scripts</span></summary>
+        <div class="card">
+          <div class="section-header">
+            <h3>Ready-to-Run Tests</h3>
+            <div class="btn-row">
+              <button class="btn-action secondary" id="genPlaywrightBtn" disabled>Playwright</button>
+              <button class="btn-action secondary" id="genCypressBtn" disabled>Cypress</button>
+              <button class="btn-action secondary" id="genNodeBtn" disabled>Node.js</button>
+            </div>
+          </div>
+          <div id="scriptOutput">
+            <div class="empty-state"><div class="es-icon">⚡</div><div class="es-text">Select a framework to generate fidelity test scripts</div></div>
+          </div>
+        </div>
+      </details>
+
+      <!-- ═══════════════════ SECTION: COVERAGE REPORT ═══════════════════ -->
+      <details class="collapsible" id="coverageSection" style="display:none">
+        <summary><span class="icon">📋</span> <span>Coverage Report</span></summary>
+        <div class="card">
+          <div class="section-header">
+            <h3>Page-by-Page Coverage</h3>
+            <button class="btn-action secondary" id="exportReportBtn" disabled>💾 Export HTML Report</button>
+          </div>
+          <table class="report-table" id="coverageTable">
+            <thead><tr><th>Page</th><th>Text</th><th>Headings</th><th>Images</th><th>Overall</th></tr></thead>
+            <tbody id="coverageBody"></tbody>
+          </table>
+        </div>
+      </details>
+
+      <!-- ═══════════════════ SECTION: GENERATE WEB APP ═══════════════════ -->
+      <details class="collapsible" id="generateSection">
+        <summary><span class="icon">🚀</span> <span data-i18n="sectionGenerate">Generate Web App from PDF</span></summary>
+        <div class="card" style="position:relative">
+
+          <div class="card-header">
+            <div>
+              <div class="card-title"><span class="icon">🏗️</span> PDF → Workshop-DIY Web App</div>
+              <div class="card-subtitle">AI converts your PDF into a full interactive web app with themes, i18n, and all template features</div>
+            </div>
+          </div>
+
+          <!-- Generation Options -->
+          <div class="inner-card" id="genOptions">
+            <div class="section-header"><h3>Options</h3></div>
+
+            <div class="sidebar-group" style="margin:.6rem 0">
+              <label class="sidebar-label">App Title</label>
+              <input type="text" class="url-input" id="genAppTitle" placeholder="My Web App" style="width:100%" />
+            </div>
+
+            <div class="sidebar-group" style="margin:.6rem 0">
+              <label class="sidebar-label">Content Strategy</label>
+              <select id="genStrategy" class="sidebar-select" style="width:100%">
+                <option value="faithful">Faithful — preserve all content exactly</option>
+                <option value="interactive">Interactive — add collapsibles, tabs, search</option>
+                <option value="summary">Summary — condense into key sections</option>
+              </select>
+            </div>
+
+            <div class="sidebar-group" style="margin:.6rem 0">
+              <label class="sidebar-label">Default Theme</label>
+              <select id="genTheme" class="sidebar-select" style="width:100%">
+                <option value="mosque-gold">Mosque Gold (dark)</option>
+                <option value="zellige">Zellige Blue (dark)</option>
+                <option value="andalus">Andalus Green (dark)</option>
+                <option value="riad">Riad (light)</option>
+                <option value="medina">Medina (light)</option>
+                <option value="space">Space (dark)</option>
+                <option value="jungle">Jungle (dark)</option>
+                <option value="robot">Robot (dark)</option>
+              </select>
+            </div>
+
+            <div class="sidebar-group" style="margin:.6rem 0">
+              <label class="toggle-ctrl">
+                <input type="checkbox" id="genIncludeImages" class="checkbox-ctrl" checked />
+                <span>Include image placeholders</span>
+              </label>
+            </div>
+
+            <div class="sidebar-group" style="margin:.6rem 0">
+              <label class="toggle-ctrl">
+                <input type="checkbox" id="genIncludeSearch" class="checkbox-ctrl" checked />
+                <span>Add search functionality</span>
+              </label>
+            </div>
+
+            <!-- Generation Mode -->
+            <div class="inner-card" style="margin-top:.8rem;background:var(--glow)">
+              <div class="section-header"><h3>⚡ Generation Mode</h3></div>
+              <div class="sidebar-group" style="margin:.4rem 0">
+                <label class="toggle-ctrl">
+                  <input type="radio" name="genMode" value="template" checked class="checkbox-ctrl" />
+                  <span>🔧 Template (instant, offline, no API needed)</span>
+                </label>
+              </div>
+              <div class="sidebar-group" style="margin:.4rem 0">
+                <label class="toggle-ctrl">
+                  <input type="radio" name="genMode" value="ai" class="checkbox-ctrl" />
+                  <span>🧠 AI-Enhanced (requires API proxy)</span>
+                </label>
+              </div>
+              <div id="proxySettings" style="display:none;margin-top:.5rem">
+                <label class="sidebar-label">API Proxy URL</label>
+                <input type="text" class="url-input" id="proxyUrl" placeholder="https://your-proxy.com/v1/messages" style="width:100%" />
+                <div class="uz-hint" style="margin-top:.3rem">Direct API calls are blocked by CORS when running locally. Use a proxy server or run from a web server.</div>
+              </div>
+            </div>
+
+            <div class="btn-row" style="margin-top:1rem">
+              <button class="btn-action" id="generateAppBtn" disabled>🚀 Generate Web App</button>
+            </div>
+            <div class="uz-hint" style="margin-top:.4rem" id="genHint">Upload a PDF first to enable generation</div>
+          </div>
+
+          <!-- Generation Progress -->
+          <div id="genProgress" style="display:none">
+            <div class="progress-steps" id="genProgressSteps">
+              <div class="progress-step active" id="genStep1"><div class="ps-label">Analyze</div></div>
+              <div class="progress-step" id="genStep2"><div class="ps-label">Structure</div></div>
+              <div class="progress-step" id="genStep3"><div class="ps-label">Generate HTML</div></div>
+              <div class="progress-step" id="genStep4"><div class="ps-label">Generate JS</div></div>
+              <div class="progress-step" id="genStep5"><div class="ps-label">Generate CSS</div></div>
+              <div class="progress-step" id="genStep6"><div class="ps-label">Done</div></div>
+            </div>
+            <div class="inner-card" id="genStatusCard">
+              <div style="text-align:center;padding:1rem">
+                <div class="ao-spinner" style="margin:0 auto"></div>
+                <div class="ao-text" id="genStatusText">Analyzing PDF structure...</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Generated Output -->
+          <div id="genOutput" style="display:none">
+            <!-- Preview -->
+            <div class="inner-card" style="margin-top:.8rem">
+              <div class="section-header">
+                <h3>📱 Preview</h3>
+                <div class="btn-row">
+                  <button class="btn-action secondary" id="previewFullBtn">Open Preview</button>
+                </div>
+              </div>
+              <div style="border:1px solid var(--border);border-radius:8px;overflow:hidden;height:350px;position:relative">
+                <iframe id="previewFrame" style="width:100%;height:100%;border:none;background:#fff" sandbox="allow-scripts"></iframe>
+              </div>
+            </div>
+
+            <!-- File Downloads -->
+            <div class="inner-card" style="margin-top:.8rem">
+              <div class="section-header">
+                <h3>📦 Download Files</h3>
+              </div>
+              <div class="dash-grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
+                <div class="dash-card" style="cursor:pointer" onclick="downloadGenFile('html')">
+                  <div class="dc-value" style="font-size:1.2rem">📄</div>
+                  <div class="dc-label">index.html</div>
+                  <div id="genHtmlSize" style="font-size:.65rem;color:var(--text-muted)">—</div>
+                </div>
+                <div class="dash-card" style="cursor:pointer" onclick="downloadGenFile('js')">
+                  <div class="dc-value" style="font-size:1.2rem">⚡</div>
+                  <div class="dc-label">script.js</div>
+                  <div id="genJsSize" style="font-size:.65rem;color:var(--text-muted)">—</div>
+                </div>
+                <div class="dash-card" style="cursor:pointer" onclick="downloadGenFile('css')">
+                  <div class="dc-value" style="font-size:1.2rem">🎨</div>
+                  <div class="dc-label">style.css</div>
+                  <div id="genCssSize" style="font-size:.65rem;color:var(--text-muted)">—</div>
+                </div>
+                <div class="dash-card" style="cursor:pointer" onclick="downloadGenFile('zip')">
+                  <div class="dc-value" style="font-size:1.2rem">📦</div>
+                  <div class="dc-label">Download All (.zip)</div>
+                  <div id="genZipSize" style="font-size:.65rem;color:var(--text-muted)">—</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Source Code Tabs -->
+            <div class="inner-card" style="margin-top:.8rem">
+              <div class="tab-bar" id="genCodeTabs">
+                <button class="tab-btn active" data-gentab="gen-html">index.html</button>
+                <button class="tab-btn" data-gentab="gen-js">script.js</button>
+                <button class="tab-btn" data-gentab="gen-css">style.css</button>
+              </div>
+              <div class="tab-content active" id="gen-html">
+                <div class="code-block"><span class="cb-lang">html</span><button class="cb-copy" onclick="copyCode(this)">Copy</button><pre id="genHtmlCode">—</pre></div>
+              </div>
+              <div class="tab-content" id="gen-js">
+                <div class="code-block"><span class="cb-lang">javascript</span><button class="cb-copy" onclick="copyCode(this)">Copy</button><pre id="genJsCode">—</pre></div>
+              </div>
+              <div class="tab-content" id="gen-css">
+                <div class="code-block"><span class="cb-lang">css</span><button class="cb-copy" onclick="copyCode(this)">Copy</button><pre id="genCssCode">—</pre></div>
+              </div>
+            </div>
+
+            <!-- Regenerate -->
+            <div class="btn-row" style="margin-top:1rem">
+              <button class="btn-action" id="regenerateBtn">🔄 Regenerate</button>
+              <button class="btn-action secondary" id="runFidelityAfterBtn">🔍 Run Fidelity Check on Output</button>
+            </div>
+          </div>
+
+        </div>
+      </details>
+
+    </div>
+
+    <!-- ═══════════════════ FOOTER ═══════════════════ -->
+    <footer class="app-footer">
+      <span class="footer-text">powered by <a href="https://workshop-diy.org" target="_blank" rel="noopener">workshop-diy.org</a></span>
+      <span class="hijri-date" id="hijriDate"></span>
+    </footer>
+
+    <div class="deco-band bottom-band" aria-hidden="true"></div>
+  </div>
+
+  <!-- Matrix rain canvas -->
+  <canvas id="matrixCanvas" class="matrix-canvas"></canvas>
+
+  <!-- Debug panel -->
+  <div id="debugPanel" class="debug-panel">
+    <span id="debugFps">0 FPS</span>
+    <span id="debugMem">0 MB</span>
+  </div>
+
+  <!-- ═══════════════════ LEFT PANEL — Help ═══════════════════ -->
+  <div class="sidebar-overlay" id="helpOverlay"></div>
+  <aside class="sidebar sidebar-left" id="helpPanel" aria-label="Help" role="dialog" aria-modal="true">
+    <div class="sidebar-header">
+      <span class="sidebar-title" data-i18n="help">❓ Help</span>
+      <button id="helpCloseBtn" class="btn-icon-only" aria-label="Close">✕</button>
+    </div>
+    <div class="help-tabs">
+      <button class="help-tab active" data-tab="faq" data-i18n="faq">FAQ</button>
+      <button class="help-tab" data-tab="howto" data-i18n="howto">How-To</button>
+      <button class="help-tab" data-tab="wiki" data-i18n="wiki">Wiki</button>
+    </div>
+    <div class="sidebar-body">
+      <div class="help-content active" id="helpFaq">
+        <details class="help-item">
+          <summary data-i18n="faq_q1">What does this tool do?</summary>
+          <p data-i18n="faq_a1">It compares a PDF document against a web app to verify that all content was faithfully converted — text, headings, images, tables, and structure.</p>
+        </details>
+        <details class="help-item">
+          <summary data-i18n="faq_q2">What checks run client-side?</summary>
+          <p data-i18n="faq_a2">Text extraction, word counting, heading matching, image counting, and content diffing all run locally in your browser. No data is sent anywhere.</p>
+        </details>
+        <details class="help-item">
+          <summary data-i18n="faq_q3">What does AI Deep Analysis do?</summary>
+          <p data-i18n="faq_a3">It sends both contents to Claude for semantic comparison — catching paraphrased text, reordered sections, and meaning changes that string matching misses.</p>
+        </details>
+        <details class="help-item">
+          <summary data-i18n="faq_q4">Is my data private?</summary>
+          <p data-i18n="faq_a4">Client-side checks are 100% local. AI analysis sends content to Anthropic's API. No data is stored after the session.</p>
+        </details>
+      </div>
+      <div class="help-content" id="helpHowto">
+        <div class="help-step"><span class="help-step-num">1</span><p data-i18n="howto_1">Upload your source PDF file.</p></div>
+        <div class="help-step"><span class="help-step-num">2</span><p data-i18n="howto_2">Provide the web app (paste HTML, enter URL, or upload file).</p></div>
+        <div class="help-step"><span class="help-step-num">3</span><p data-i18n="howto_3">Click "Run Fidelity Check" for instant client-side analysis.</p></div>
+        <div class="help-step"><span class="help-step-num">4</span><p data-i18n="howto_4">Use "Deep Analysis (AI)" for semantic comparison via Claude.</p></div>
+      </div>
+      <div class="help-content" id="helpWiki">
+        <div class="wiki-entry"><h3>📊 Coverage Metrics</h3><p>Text coverage = % of PDF words found in web app. Heading match = % of PDF headings present. Image count compares embedded images.</p></div>
+        <div class="wiki-entry"><h3>📝 Content Diff</h3><p>Line-by-line comparison showing added (green), removed (red), and matching (grey) content between PDF and web app.</p></div>
+        <div class="wiki-entry"><h3>⚡ Test Scripts</h3><p>Auto-generated Playwright, Cypress, or Node.js scripts that programmatically verify your web app matches the PDF content.</p></div>
+      </div>
+    </div>
+    <div class="sidebar-footer"><span>Workshop DIY</span><span class="badge"><strong>v1.0</strong></span></div>
+  </aside>
+
+  <!-- ═══════════════════ RIGHT PANEL — Settings ═══════════════════ -->
+  <div class="sidebar-overlay" id="settingsOverlay"></div>
+  <aside class="sidebar" id="settingsPanel" aria-label="Settings" role="dialog" aria-modal="true">
+    <div class="sidebar-header">
+      <span class="sidebar-title" data-i18n="settings">⚙️ Settings</span>
+      <button id="settingsCloseBtn" class="btn-icon-only" aria-label="Close">✕</button>
+    </div>
+    <div class="sidebar-body">
+      <div class="sidebar-group">
+        <label class="sidebar-label" data-i18n="language">Language</label>
+        <select id="langSelect" class="sidebar-select" aria-label="Language">
+          <option value="en" selected>🇬🇧 EN</option>
+          <option value="fr">🇫🇷 FR</option>
+          <option value="ar">🇩🇿 عربي</option>
+        </select>
+      </div>
+      <div class="sidebar-group">
+        <label class="sidebar-label" data-i18n="theme">Theme</label>
+        <select id="themeSelect" class="sidebar-select" aria-label="Theme">
+          <option value="mosque-gold" data-i18n-opt="t_mosque">Mosque</option>
+          <option value="zellige" data-i18n-opt="t_zellige">Zellige</option>
+          <option value="andalus" data-i18n-opt="t_andalus">Andalus</option>
+          <option value="riad" data-i18n-opt="t_riad">Riad</option>
+          <option value="medina" data-i18n-opt="t_medina">Medina</option>
+          <option value="space" data-i18n-opt="t_space">Space</option>
+          <option value="jungle" data-i18n-opt="t_jungle">Jungle</option>
+          <option value="robot" data-i18n-opt="t_robot">Robot</option>
+        </select>
+      </div>
+      <div class="sidebar-group">
+        <label class="toggle-ctrl">
+          <input type="checkbox" id="soundToggle" class="checkbox-ctrl" />
+          <span data-i18n="soundEffects">🔊 Sound effects</span>
+        </label>
+      </div>
+      <div class="sidebar-group">
+        <button id="whisperBtn" class="btn-sm" style="width:100%"><span class="btn-icon">🎤</span> <span data-i18n="whisperMode">Whisper mode</span></button>
+      </div>
+      <div class="sidebar-group">
+        <button id="breathingBtn" class="btn-sm" style="width:100%"><span class="btn-icon">🫁</span> <span data-i18n="breathingGuide">Breathing guide</span></button>
+        <div class="dhikr-display" id="dhikrDisplay" style="display:none">
+          <span class="dhikr-label">سبحان الله</span>
+          <span class="dhikr-count" id="dhikrCounter">0</span>
+          <button id="dhikrBtn" class="btn-sm primary"><span data-i18n="dhikrTap">Tap</span></button>
+        </div>
+      </div>
+      <div class="sidebar-group">
+        <button id="musicBtn" class="btn-sm" style="width:100%"><span class="btn-icon">🎵</span> <span data-i18n="musicMode">Music reactive</span></button>
+      </div>
+    </div>
+    <div class="sidebar-footer"><span>Workshop DIY</span><span class="badge"><strong>v1.0</strong></span></div>
+  </aside>
+
+  <!-- ═══════════════════ RIGHT PANEL — Activity Log ═══════════════════ -->
+  <aside class="sidebar" id="logPanel" aria-label="Activity Log">
+    <div class="resize-handle" id="logResizeHandle"></div>
+    <div class="sidebar-header">
+      <span class="sidebar-title" data-i18n="activityLog">📜 Activity Log</span>
+      <div class="log-controls">
+        <button id="clearLogBtn" class="btn-sm"><span class="btn-icon">🧹</span><span data-i18n="clear">Clear</span></button>
+        <button id="copyLogBtn" class="btn-sm"><span class="btn-icon">📋</span><span data-i18n="copy">Copy</span></button>
+        <button id="exportLogBtn" class="btn-sm"><span class="btn-icon">💾</span><span data-i18n="export">Export</span></button>
+        <button id="logCloseBtn" class="btn-icon-only" aria-label="Close">✕</button>
+      </div>
+    </div>
+    <div class="log-filters" id="logFilters">
+      <button class="log-filter active" data-filter="all" data-i18n="filterAll">All</button>
+      <button class="log-filter" data-filter="info">Info</button>
+      <button class="log-filter" data-filter="success">✓</button>
+      <button class="log-filter" data-filter="error">✗</button>
+      <button class="log-filter" data-filter="tx">TX</button>
+      <button class="log-filter" data-filter="rx">RX</button>
+    </div>
+    <div class="sidebar-body log-body">
+      <div class="log" id="logContainer" aria-live="polite"></div>
+    </div>
+    <div class="sidebar-footer">
+      <span data-i18n="eventsMsg">Events &amp; messages</span>
+      <span class="badge"><strong>v1.0</strong></span>
+    </div>
+  </aside>
+
+  <!-- Toast -->
+  <div id="toastIndicator" class="toast-indicator">
+    <div class="toast-inner">
+      <div class="spinner"></div>
+      <div id="toastMessage" class="toast-text">Working…</div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

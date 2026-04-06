@@ -1,0 +1,40 @@
+{
+  "name": "workshop-diy-test-suite",
+  "version": "1.0.0",
+  "description": "Complete test suite for Workshop-DIY web apps — unit, E2E, UI, runtime, lint",
+  "private": true,
+  "scripts": {
+    "test": "npm run test:lint && npm run test:unit && npm run test:e2e",
+    "test:unit": "vitest run",
+    "test:unit:watch": "vitest",
+    "test:unit:coverage": "vitest run --coverage",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
+    "test:e2e:headed": "playwright test --headed",
+    "test:e2e:debug": "playwright test --debug",
+    "test:lint": "npm run lint:js && npm run lint:css && npm run lint:html",
+    "lint:js": "eslint . --ext .js,.mjs",
+    "lint:js:fix": "eslint . --ext .js,.mjs --fix",
+    "lint:css": "stylelint '**/*.css'",
+    "lint:css:fix": "stylelint '**/*.css' --fix",
+    "lint:html": "htmlhint '*.html'",
+    "test:runtime": "node tests/runtime/runtime-checks.mjs",
+    "test:a11y": "playwright test tests/e2e/accessibility.spec.mjs",
+    "test:perf": "playwright test tests/e2e/performance.spec.mjs",
+    "report": "playwright show-report",
+    "serve": "npx serve . -p 3000",
+    "pretest:e2e": "npx serve . -p 3000 &"
+  },
+  "devDependencies": {
+    "vitest": "^3.0.0",
+    "jsdom": "^25.0.0",
+    "@vitest/coverage-v8": "^3.0.0",
+    "@playwright/test": "^1.50.0",
+    "eslint": "^9.0.0",
+    "@eslint/js": "^9.0.0",
+    "stylelint": "^16.0.0",
+    "stylelint-config-standard": "^37.0.0",
+    "htmlhint": "^1.1.4",
+    "axe-playwright": "^2.0.0"
+  }
+}

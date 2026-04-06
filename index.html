@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="mosque-gold">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Workshop-DIY Tools — Developer Toolkit</title>
+  <meta name="description" content="3 tools for web developers: PDF Fidelity Checker, Prompt Field Guide, and Test Suite." />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Righteous&family=Tajawal:wght@400;500;700&family=Playfair+Display:wght@600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    [data-theme="mosque-gold"]{--bg:#08091a;--panel:#0b0d24;--accent:#d4a03c;--accent2:#0ea5e9;--glow:rgba(212,160,60,.15);--text:#e4ddd0;--text-muted:#8a7e6e;--border:rgba(212,160,60,.18);--band1:#d4a03c;--band2:#c08c2e;--font-h:'Righteous','Tajawal',sans-serif;--font-b:'Tajawal',system-ui,sans-serif;--bism-color:#d4a03c}
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{background:var(--bg);color:var(--text);font-family:var(--font-b);min-height:100vh;display:flex;align-items:center;justify-content:center}
+    .page{max-width:800px;width:100%;padding:2rem 1.5rem}
+    .bismillah{text-align:center;font-family:'Amiri',serif;font-size:.9rem;color:var(--bism-color);opacity:.6;margin-bottom:1.5rem;letter-spacing:1px}
+    .bism-ornament{margin:0 .5rem}
+    .band{height:3px;background:linear-gradient(90deg,var(--band1),var(--band2));border-radius:2px;margin:.8rem 0;opacity:.5}
+    .hero{text-align:center;margin-bottom:2.5rem}
+    .hero-logo{font-size:3rem;margin-bottom:.5rem}
+    .hero h1{font-family:'Playfair Display','Amiri',serif;font-weight:900;font-size:2rem;color:var(--text);letter-spacing:-.5px}
+    .hero p{color:var(--text-muted);font-size:.95rem;margin-top:.5rem;line-height:1.6}
+    .hero p em{color:var(--accent);font-style:normal;font-weight:600}
+    .grid{display:grid;grid-template-columns:1fr;gap:1rem}
+    @media(min-width:600px){.grid{grid-template-columns:1fr 1fr 1fr}}
+    .card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:1.5rem;text-align:center;transition:all .3s;cursor:pointer;text-decoration:none;display:block;position:relative;overflow:hidden}
+    .card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent);opacity:.4;transition:opacity .3s}
+    .card:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:0 8px 30px rgba(0,0,0,.3)}
+    .card:hover::before{opacity:1}
+    .card-icon{font-size:2.5rem;margin-bottom:.8rem;display:block}
+    .card-title{font-family:var(--font-h);font-size:1rem;color:var(--text);margin-bottom:.5rem}
+    .card-desc{font-size:.8rem;color:var(--text-muted);line-height:1.5;margin-bottom:1rem}
+    .card-stats{display:flex;justify-content:center;gap:1rem;font-size:.7rem;color:var(--accent)}
+    .card-stat{text-align:center}
+    .card-stat-num{display:block;font-family:var(--font-h);font-size:1.1rem;font-weight:700}
+    .card-badge{position:absolute;top:12px;right:12px;font-size:.55rem;padding:2px 8px;border-radius:99px;font-family:var(--font-h);text-transform:uppercase;letter-spacing:.5px}
+    .card-badge.tool{background:rgba(74,222,128,.12);color:#4ade80;border:1px solid rgba(74,222,128,.2)}
+    .card-badge.guide{background:rgba(192,132,252,.12);color:#c084fc;border:1px solid rgba(192,132,252,.2)}
+    .card-badge.test{background:rgba(56,189,248,.12);color:#38bdf8;border:1px solid rgba(56,189,248,.2)}
+    .footer{text-align:center;margin-top:2.5rem;font-size:.7rem;color:var(--text-muted)}
+    .footer a{color:var(--accent);text-decoration:none}
+    .hijri{font-family:'Amiri',serif;margin-top:.3rem;font-size:.75rem;opacity:.6}
+    .version{font-size:.6rem;padding:2px 6px;border-radius:4px;background:var(--glow);color:var(--accent);margin-left:.3rem}
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="bismillah">
+      <span class="bism-ornament">✦</span>
+      بِسْمِ ٱللَّٰهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ
+      <span class="bism-ornament">✦</span>
+    </div>
+
+    <div class="band"></div>
+
+    <div class="hero">
+      <div class="hero-logo">🛠️</div>
+      <h1>Workshop-DIY Developer Tools</h1>
+      <p>3 apps for web developers — built on the <em>Workshop-DIY</em> template.<br>Offline-first, themeable, trilingual.</p>
+    </div>
+
+    <div class="grid">
+      <!-- App 1: PDF Fidelity Checker -->
+      <a class="card" href="pdf-fidelity-checker/index.html">
+        <span class="card-badge tool">Tool</span>
+        <span class="card-icon">📄</span>
+        <div class="card-title">PDF Fidelity Checker</div>
+        <div class="card-desc">Verify your web app is faithful to the original PDF. Extract, compare, and generate.</div>
+        <div class="card-stats">
+          <div class="card-stat"><span class="card-stat-num">8</span>checks</div>
+          <div class="card-stat"><span class="card-stat-num">3</span>test frameworks</div>
+          <div class="card-stat"><span class="card-stat-num">∞</span>PDFs</div>
+        </div>
+      </a>
+
+      <!-- App 2: Prompt Field Guide -->
+      <a class="card" href="prompt-field-guide/index.html">
+        <span class="card-badge guide">Guide</span>
+        <span class="card-icon">📖</span>
+        <div class="card-title">The Prompt Field Guide</div>
+        <div class="card-desc">24 battle-tested AI prompts for web developers. Copy-paste ready with deep explanations.</div>
+        <div class="card-stats">
+          <div class="card-stat"><span class="card-stat-num">24</span>prompts</div>
+          <div class="card-stat"><span class="card-stat-num">6</span>categories</div>
+          <div class="card-stat"><span class="card-stat-num">S</span>tier</div>
+        </div>
+      </a>
+
+      <!-- App 3: Test Suite -->
+      <a class="card" href="test-suite/test-runner.html">
+        <span class="card-badge test">Tests</span>
+        <span class="card-icon">🧪</span>
+        <div class="card-title">Test Suite</div>
+        <div class="card-desc">213 tests for any Workshop-DIY app. Unit, E2E, accessibility, performance, and linting.</div>
+        <div class="card-stats">
+          <div class="card-stat"><span class="card-stat-num">213</span>tests</div>
+          <div class="card-stat"><span class="card-stat-num">5</span>layers</div>
+          <div class="card-stat"><span class="card-stat-num">4</span>browsers</div>
+        </div>
+      </a>
+    </div>
+
+    <div class="band"></div>
+
+    <div class="footer">
+      <div>powered by <a href="https://workshop-diy.org" target="_blank" rel="noopener">workshop-diy.org</a> <span class="version">v1.0</span></div>
+      <div class="hijri" id="hijri"></div>
+    </div>
+  </div>
+
+  <script>
+    try {
+      const h = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', {
+        day: 'numeric', month: 'long', year: 'numeric'
+      }).format(new Date());
+      document.getElementById('hijri').textContent = h;
+    } catch {}
+  </script>
+</body>
+</html>

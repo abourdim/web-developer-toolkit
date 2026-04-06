@@ -1,0 +1,61 @@
+import js from '@eslint/js';
+
+export default [
+  js.configs.recommended,
+  {
+    languageOptions: {
+      ecmaVersion: 2024,
+      sourceType: 'module',
+      globals: {
+        window: 'readonly', document: 'readonly', navigator: 'readonly',
+        console: 'readonly', setTimeout: 'readonly', clearTimeout: 'readonly',
+        setInterval: 'readonly', clearInterval: 'readonly',
+        requestAnimationFrame: 'readonly', cancelAnimationFrame: 'readonly',
+        localStorage: 'readonly', sessionStorage: 'readonly',
+        fetch: 'readonly', URL: 'readonly', Blob: 'readonly',
+        FileReader: 'readonly', performance: 'readonly',
+        AudioContext: 'readonly', webkitAudioContext: 'readonly',
+        SpeechRecognition: 'readonly', webkitSpeechRecognition: 'readonly',
+        DeviceMotionEvent: 'readonly', HTMLElement: 'readonly',
+        innerWidth: 'readonly', innerHeight: 'readonly',
+        screen: 'readonly', location: 'readonly',
+        MutationObserver: 'readonly', IntersectionObserver: 'readonly',
+        TextEncoder: 'readonly', TextDecoder: 'readonly',
+        DataView: 'readonly', Uint8Array: 'readonly',
+        DOMParser: 'readonly', btoa: 'readonly', atob: 'readonly',
+      },
+    },
+    rules: {
+      'no-unused-vars': ['warn', { argsIgnorePattern: '^_', varsIgnorePattern: '^(init|setup|handle|on|toggle|set|open|close|dismiss|play|copy|export|download|generate|render|build|send|increment|activate|remove|enable|update)' }],
+      'no-undef': 'error',
+      'no-console': 'off',
+      'no-debugger': 'warn',
+      'eqeqeq': ['warn', 'smart'],
+      'no-var': 'warn',
+      'prefer-const': 'warn',
+      'no-eval': 'error',
+      'no-implied-eval': 'error',
+      'no-new-func': 'error',
+      'no-script-url': 'error',
+      'no-proto': 'error',
+      'no-alert': 'warn',
+      'no-empty': ['warn', { allowEmptyCatch: true }],
+      'no-duplicate-imports': 'error',
+      'no-self-compare': 'error',
+      'no-template-curly-in-string': 'warn',
+      'no-unreachable-loop': 'error',
+      'no-use-before-define': ['error', { functions: false }],
+    },
+    ignores: ['node_modules/**', 'dist/**', 'coverage/**'],
+  },
+  {
+    files: ['tests/**/*.mjs', 'tests/**/*.js'],
+    languageOptions: {
+      globals: {
+        describe: 'readonly', it: 'readonly', test: 'readonly',
+        expect: 'readonly', beforeEach: 'readonly', afterEach: 'readonly',
+        beforeAll: 'readonly', afterAll: 'readonly', vi: 'readonly',
+      },
+    },
+  },
+];

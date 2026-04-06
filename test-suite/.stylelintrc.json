@@ -1,0 +1,24 @@
+{
+  "extends": "stylelint-config-standard",
+  "rules": {
+    "no-descending-specificity": null,
+    "selector-class-pattern": null,
+    "custom-property-pattern": null,
+    "keyframes-name-pattern": null,
+    "declaration-block-no-redundant-longhand-properties": null,
+    "shorthand-property-no-redundant-values": null,
+    "color-function-notation": null,
+    "alpha-value-notation": null,
+    "property-no-vendor-prefix": null,
+    "selector-no-vendor-prefix": null,
+    "value-no-vendor-prefix": null,
+    "font-family-no-missing-generic-family-keyword": null,
+    "no-duplicate-selectors": [true, { "severity": "warning" }],
+    "declaration-block-no-duplicate-properties": [true, { "severity": "warning" }],
+    "block-no-empty": [true, { "severity": "warning" }],
+    "color-no-invalid-hex": true,
+    "unit-no-unknown": true,
+    "property-no-unknown": [true, { "ignoreProperties": ["content-visibility"] }]
+  },
+  "ignoreFiles": ["node_modules/**", "coverage/**"]
+}
